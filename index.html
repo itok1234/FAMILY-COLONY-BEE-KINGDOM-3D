@@ -1,88 +1,46 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>FAMILY COLONY — BEE KINGDOM</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#071b48"><title>FAMILY COLONY — Bee Kingdom</title>
 <style>
-:root{--navy:#101d35;--gold:#e9c879;--cream:#fff4d7;--glass:rgba(12,25,46,.82)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8bc9df;font-family:system-ui,Arial;color:var(--cream);touch-action:none}
-#scene{position:fixed;inset:0}canvas{display:block}
-.top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
-.brand,.hud,.menu{background:var(--glass);border:1px solid #d8bd7a66;backdrop-filter:blur(12px);border-radius:16px;box-shadow:0 8px 30px #07132644}
-.brand{padding:10px 14px;font-weight:800;letter-spacing:.08em;font-size:13px}.brand small{display:block;color:var(--gold);font-weight:500;letter-spacing:.16em;font-size:9px}
-.hud{padding:9px 12px;font-size:12px;display:flex;gap:12px}.hud b{color:var(--gold)}
-.menu{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:8px;max-width:calc(100vw - 22px)}
-.menu button,.action{border:1px solid #e8d49b55;background:#1a2c49;color:var(--cream);border-radius:12px;padding:10px 12px;font-weight:650;font-size:12px;white-space:nowrap}
-.menu button:active,.menu button.active{background:#b58b42;color:#17233a}
-.hint{position:fixed;top:75px;left:14px;background:var(--glass);padding:9px 12px;border-radius:12px;font-size:11px;color:#e8e2d2;max-width:210px}
-#joystick{position:fixed;left:20px;bottom:88px;width:112px;height:112px;border-radius:50%;background:#10213c66;border:1px solid #f2d68a88;display:none}
-#stick{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#e9c879dd;box-shadow:0 2px 12px #0006}
-#dialog{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 34px));background:#101d35f2;border:1px solid #e9c87988;border-radius:20px;padding:20px;box-shadow:0 20px 70px #0009}
-#dialog h2{margin:0 0 8px;color:var(--gold);font-size:20px}#dialog p{font-size:13px;line-height:1.5;color:#e7e1d4}#dialog .action{margin-top:8px;background:#b58b42;color:#17233a}
-@media(pointer:coarse){#joystick{display:block}.hint{max-width:175px}}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-</head>
-<body>
-<div id="scene"></div>
-<div class="top"><div class="brand">🐝 FAMILY COLONY<small>BEE KINGDOM · WORLD PREVIEW</small></div><div class="hud"><span>👑 <b>ROYAL ISLAND</b></span><span>✦ 120</span></div></div>
-<div class="hint">Jelajahi pulau. Ketuk bangunan untuk melihat fungsinya. Gerak: WASD / joystick.</div>
-<div id="joystick"><div id="stick"></div></div>
-<div class="menu">
-<button class="active" data-cam="home">⌂ Beranda</button><button data-cam="hall">♛ Colony Hall</button><button data-cam="chat">☏ Komunitas</button><button data-cam="arcade">✦ Arcade</button><button data-cam="music">♫ Music Hall</button>
-</div>
-<div id="dialog"><h2 id="dtitle"></h2><p id="dbody"></p><button class="action" id="close">Kembali ke kerajaan</button></div>
-<script type="module">
-import * as THREE from 'three';
-const root=document.querySelector('#scene');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x91cfe5);scene.fog=new THREE.Fog(0x91cfe5,38,95);
-const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,180);camera.position.set(0,16,28);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xd9f4ff,0x47633b,2));
-const sun=new THREE.DirectionalLight(0xffedc6,2.4);sun.position.set(-18,28,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const grass=mat(0x528c55),deep=mat(0x315b49),stone=mat(0x77808b),navy=mat(0x1b2d4b),gold=mat(0xe5bd62,.45,.25),wall=mat(0xe8dfc9),roof=mat(0x263d60),wood=mat(0x795238),water= new THREE.MeshStandardMaterial({color:0x55c7e5,roughness:.22,metalness:.12,transparent:true,opacity:.88});
-function box(parent,x,y,z,sx,sy,sz,material){let o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function cyl(parent,x,y,z,rt,rb,h,material,n=12){let o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-function tree(x,z,s=1){cyl(scene,x,.8*s,z,.22*s,.34*s,1.6*s,wood,7);for(let i=0;i<3;i++){let p=new THREE.Mesh(new THREE.ConeGeometry((1.15-i*.22)*s,1.8*s,7),i===1?deep:grass);p.position.set(x,(1.8+i*.62)*s,z);p.castShadow=true;scene.add(p)}}
-function tower(parent,x,z,h=5){cyl(parent,x,h/2,z,.78,.9,h,stone,12);cyl(parent,x,h+.25,z,.92,.92,.35,wall,12);let cap=new THREE.Mesh(new THREE.ConeGeometry(1.05,1.8,12),roof);cap.position.set(x,h+1.25,z);parent.add(cap);cyl(parent,x,h+2.18,z,.12,.12,.3,gold,8)}
-// island
-let island=new THREE.Mesh(new THREE.CylinderGeometry(19,17,2.8,48),grass);island.position.y=-1.4;island.receiveShadow=true;scene.add(island);
-let rim=new THREE.Mesh(new THREE.CylinderGeometry(17.2,18.4,1.4,48),stone);rim.position.y=-2.6;scene.add(rim);
-let lawn=new THREE.Mesh(new THREE.CircleGeometry(17.2,48),grass);lawn.rotation.x=-Math.PI/2;lawn.position.y=.02;scene.add(lawn);
-// royal path
-box(scene,0,.08,7,4.4,.12,20,mat(0xc6a879));box(scene,0,.1,-2,4.4,.14,7,mat(0xc6a879));
-// central plaza
-cyl(scene,0,.13,-5,5.2,5.2,.22,stone,40);cyl(scene,0,.28,-5,4.8,4.8,.12,mat(0xd7c59d),40);
-// castle group
-const castle=new THREE.Group();castle.position.set(0,.3,-10);scene.add(castle);
-box(castle,0,1.5,0,8,3.2,5,wall);box(castle,0,3.2,-.1,3.3,3.1,3.2,navy);
-let mainRoof=new THREE.Mesh(new THREE.ConeGeometry(2.6,3.2,4),roof);mainRoof.position.set(0,5.9,-.1);mainRoof.rotation.y=Math.PI/4;castle.add(mainRoof);
-for(let x of [-4,4])for(let z of [-2.3,2.3])tower(castle,x,z,4.8);
-box(castle,0,1.15,2.56,1.5,2.3,.18,wood);box(castle,0,2.35,2.68,1.7,.18,.2,gold);
-for(let x of [-2.4,2.4]){box(castle,x,2.2,2.59,.55,.8,.12,roof);box(castle,x,2.2,2.68,.12,.58,.04,gold)}
-// other functional buildings
-function house(x,z,nameColor,roofColor){let g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,0,1.15,0,4,2.3,3.4,wall);let r1=box(g,0,2.65,0,4.6,.22,4,mat(roofColor));r1.rotation.z=.48;let r2=box(g,0,2.65,0,4.6,.22,4,mat(roofColor));r2.rotation.z=-.48;box(g,0,.8,1.73,.9,1.6,.15,wood);box(g,0,1.8,1.84,.95,.12,.08,gold);box(g,-1.25,1.45,1.76,.65,.7,.1,mat(nameColor));box(g,1.25,1.45,1.76,.65,.7,.1,mat(nameColor));return g}
-const chat=house(-9,-3,0x75c9d4,0x254b66),arcade=house(9,-3,0x8f79c9,0x473b70),music=house(9,7,0xd7a1c1,0x344d70);
-function sign(x,z,label){let p=box(scene,x,2,z,2.5,.65,.12,navy);let t=cyl(scene,x,1,z,.08,.08,1.8,gold,8);return p}
-sign(-9,-.8);sign(9,-.8);sign(9,9);
-// waterfall stream at left edge
-let river=box(scene,-14,.12,-1,1.5,.12,18,water);river.rotation.y=-.22;
-let falls=box(scene,-14,1,-8,1.2,2.2,.18,water);
-for(let i=0;i<36;i++){let a=i/36*Math.PI*2;tree(Math.cos(a)*15,Math.sin(a)*14,.65+Math.random()*.45)}
-// flowers
-for(let i=0;i<45;i++){let x=(Math.random()-.5)*27,z=(Math.random()-.5)*27;if(Math.abs(x)<5&&z>0)continue;let f=new THREE.Mesh(new THREE.SphereGeometry(.13,7,6),mat([0xf4c5d8,0xffe7a4,0xffffff][i%3]));f.position.set(x,.18,z);scene.add(f)}
-// golden bees floating
-const bees=[];for(let i=0;i<7;i++){let b=new THREE.Group();let body=new THREE.Mesh(new THREE.SphereGeometry(.22,12,9),gold);b.add(body);let stripe=new THREE.Mesh(new THREE.TorusGeometry(.17,.045,6,12),navy);stripe.rotation.y=Math.PI/2;b.add(stripe);let wing=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),mat(0xe8f8ff,.2));wing.position.set(.12,.18,.05);b.add(wing);b.position.set((Math.random()-.5)*18,2+Math.random()*3,(Math.random()-.5)*18);scene.add(b);bees.push(b)}
-const targets={hall:{title:'Colony Hall',body:'Pusat kerajaan Bee Kingdom. Area utama untuk identitas dan aktivitas keluarga.' ,pos:new THREE.Vector3(0,8,-18)},chat:{title:'Community Chat House',body:'Tempat anggota berkumpul dan mengobrol. Integrasi chat anggota FAMILY COLONY dilakukan pada tahap berikutnya.',pos:new THREE.Vector3(-9,5,-7)},arcade:{title:'Mini Game Arcade',body:'Pusat permainan mini. Menu ini disiapkan sebagai pintu masuk Mini Game Center.',pos:new THREE.Vector3(9,5,-7)},music:{title:'Music Hall',body:'Rumah musik untuk mendengarkan karya dan aktivitas musik komunitas.',pos:new THREE.Vector3(9,5,5)}};
-let camTarget=new THREE.Vector3(0,0,0),camPos=new THREE.Vector3(0,16,28),move={x:0,z:0};
-function openPlace(key){let d=targets[key];if(!d)return;document.querySelector('#dtitle').textContent=d.title;document.querySelector('#dbody').textContent=d.body;document.querySelector('#dialog').style.display='block';camTarget.copy(d.pos);document.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('active',b.dataset.cam===key))}
-document.querySelector('#close').onclick=()=>{document.querySelector('#dialog').style.display='none';camTarget.set(0,0,0)};
-document.querySelectorAll('.menu button').forEach(b=>b.onclick=()=>{let k=b.dataset.cam;if(k==='home'){camTarget.set(0,0,0);document.querySelectorAll('.menu button').forEach(x=>x.classList.toggle('active',x===b))}else openPlace(k)});
-const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();renderer.domElement.addEventListener('pointerdown',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);let hits=ray.intersectObjects([castle,chat,arcade,music],true);if(hits.length){let o=hits[0].object;let p=o.getWorldPosition(new THREE.Vector3());let k=p.x< -4?'chat':p.x>4&&p.z<2?'arcade':p.x>4?'music':'hall';openPlace(k)}});
-addEventListener('keydown',e=>{if(e.key==='w'||e.key==='ArrowUp')move.z=-1;if(e.key==='s'||e.key==='ArrowDown')move.z=1;if(e.key==='a'||e.key==='ArrowLeft')move.x=-1;if(e.key==='d'||e.key==='ArrowRight')move.x=1});addEventListener('keyup',()=>move={x:0,z:0});
-const joy=document.querySelector('#joystick'),stick=document.querySelector('#stick');let active=false;joy.addEventListener('pointerdown',e=>{active=true;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(active)joyMove(e)});joy.addEventListener('pointerup',()=>{active=false;move={x:0,z:0};stick.style.transform='translate(0,0)'});function joyMove(e){let r=joy.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),len=Math.hypot(x,y),s=Math.min(1,42/(len||1));x*=s;y*=s;stick.style.transform='translate('+x+'px,'+y+'px)';move={x:x/42,z:y/42}}
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
-let time=0;function animate(){requestAnimationFrame(animate);time+=.012;bees.forEach((b,i)=>{b.position.y+=Math.sin(time*2+i)*.003;b.position.x+=Math.sin(time+i)*.002;b.rotation.z=Math.sin(time*3+i)*.08});if(move.x||move.z){camTarget.x+=move.x*.07;camTarget.z+=move.z*.07;camTarget.x=THREE.MathUtils.clamp(camTarget.x,-12,12);camTarget.z=THREE.MathUtils.clamp(camTarget.z,-13,12)}let desired=new THREE.Vector3(camTarget.x,camTarget.y+16,camTarget.z+28);camera.position.lerp(desired,.025);camera.lookAt(camTarget);renderer.render(scene,camera)}animate();
-</script>
-</body></html>
+:root{--navy:#071b48;--blue:#123d83;--gold:#ffd66e;--cream:#fff3c9;--line:#ffe29b;--glass:rgba(5,24,65,.88)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Arial;color:#fff7df;background:#061b43}body{background:radial-gradient(ellipse at 50% 30%,#3e8fcb 0,#14518e 36%,#081c49 75%);padding-bottom:82px}
+.page{max-width:620px;margin:auto;overflow:hidden;min-height:100vh;position:relative;background:linear-gradient(180deg,#0d3d7b88,#071b45ee)}
+header{display:flex;align-items:center;gap:10px;padding:13px 12px 10px;background:linear-gradient(110deg,#06183ceF,#174e91eF);border-bottom:2px solid #f7d47a;box-shadow:0 5px 20px #0008}
+.logo{width:65px;height:65px;border-radius:18px;border:2px solid var(--gold);display:grid;place-items:center;background:radial-gradient(circle,#ffe7a0,#c17b20 65%,#17366b);font-size:42px;box-shadow:0 0 14px #ffc84c88}
+.brand{flex:1;min-width:0}.brand strong{display:block;font-size:clamp(20px,5vw,29px);line-height:1.02;letter-spacing:.02em;text-shadow:0 3px 2px #713b0b}.brand small{color:#ffe18a;font-weight:800;letter-spacing:.08em;font-size:10px}
+.topicons{display:flex;gap:6px}.topicons button{background:transparent;border:0;color:white;font-size:23px;padding:5px}
+.profile{margin:12px 12px 0;padding:10px 12px;display:flex;align-items:center;gap:11px;border:1px solid #f7d77c;border-radius:18px;background:linear-gradient(110deg,#061b49ed,#15549aeb);box-shadow:0 5px 16px #0006}
+.avatar{width:57px;height:57px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7b0,#bd7d31);border:3px solid #ffda72;font-size:33px}.welcome{flex:1;font-size:12px;color:#e8f1ff}.welcome b{display:block;font-size:18px;color:#ffdc59}.count{border:2px solid #ffdc73;border-radius:13px;padding:7px 9px;text-align:center;background:linear-gradient(#ffec9e,#eaa82d);color:#16274b;font-weight:900;font-size:11px}.count strong{display:block;font-size:22px}
+.kingdom{position:relative;margin:10px 0 0;height:490px;overflow:hidden;background:linear-gradient(#5bb4e9 0%,#b5e9ff 38%,#4caa61 39%,#1d633f 100%)}
+.cloud{position:absolute;top:8%;left:-10%;width:120%;height:95px;background:radial-gradient(ellipse at 20% 60%,#fff 0 10%,transparent 11%),radial-gradient(ellipse at 35% 40%,#fff 0 13%,transparent 14%),radial-gradient(ellipse at 55% 65%,#fff 0 12%,transparent 13%),radial-gradient(ellipse at 76% 40%,#fff 0 14%,transparent 15%);opacity:.75}
+.mountain{position:absolute;bottom:42%;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:190px solid #577eaa;filter:drop-shadow(0 6px 0 #e9f5ff)}.m1{left:-35px}.m2{right:-45px;border-bottom-color:#6e9fc0;transform:scale(.8)}
+.falls{position:absolute;right:8%;top:32%;height:125px;width:24px;background:linear-gradient(90deg,#e9ffff,#54d4ed,#fff);filter:drop-shadow(0 0 8px #fff);border-radius:0 0 50% 50%}
+.ground{position:absolute;bottom:-18%;left:-12%;width:124%;height:64%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0,#76c957,#317f3d 65%,#164b37);border-top:7px solid #c3d68b}
+.path{position:absolute;bottom:-8%;left:36%;width:28%;height:47%;background:linear-gradient(90deg,#987044,#e4c18a,#987044);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.castle{position:absolute;z-index:2;bottom:30%;left:50%;transform:translateX(-50%);width:240px;height:210px;filter:drop-shadow(0 9px 7px #17213c88)}
+.castle .body{position:absolute;bottom:0;left:47px;width:146px;height:118px;background:linear-gradient(90deg,#fff0b6,#d8a94b,#fff0c4);border:4px solid #a56a26;border-radius:9px 9px 0 0}
+.castle .roof{position:absolute;bottom:112px;left:35px;width:170px;height:0;border-left:85px solid transparent;border-right:85px solid transparent;border-bottom:68px solid #103d83;filter:drop-shadow(0 4px 0 #e4b94d)}
+.castle .door{position:absolute;bottom:0;left:99px;width:43px;height:70px;background:linear-gradient(90deg,#663315,#a45d24);border:4px solid #ffd86d;border-radius:22px 22px 0 0}
+.tower{position:absolute;bottom:0;width:45px;height:145px;background:linear-gradient(90deg,#c68b36,#fff0bd,#c78b35);border:3px solid #a76a24;border-radius:9px 9px 0 0}.tower:before{content:"";position:absolute;top:-47px;left:-8px;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:50px solid #123d83;filter:drop-shadow(0 3px #f5ce66)}.t1{left:10px}.t2{right:10px}
+.bee{position:absolute;z-index:4;left:50%;bottom:18%;transform:translateX(-50%);font-size:55px;filter:drop-shadow(0 4px 4px #0008);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translate(-50%,-9px)}}
+.building{position:absolute;z-index:3;width:112px;padding:8px 5px;text-align:center;border:2px solid #ffda72;border-radius:12px;background:linear-gradient(#164c91,#071b48);box-shadow:0 4px 10px #0008;color:#ffe9a2;font-size:11px;font-weight:900;text-shadow:0 1px #000}.building span{display:block;font-size:28px}.bchat{left:3%;bottom:28%}.barcade{right:3%;bottom:28%}.bmusic{left:3%;bottom:5%}.bcolony{right:3%;bottom:5%}
+.stat{position:absolute;right:10px;top:12px;z-index:5;background:var(--glass);border:2px solid var(--gold);border-radius:14px;padding:9px 12px;font-size:11px;text-align:center}.stat strong{display:block;color:#ffdf77;font-size:22px}
+.section{margin:10px 12px;padding:12px;border:1px solid #f5d47b;border-radius:17px;background:linear-gradient(110deg,#071a45ed,#164b88ed);box-shadow:0 4px 13px #0006}.announcement{display:flex;align-items:center;gap:10px}.announcement .meg{font-size:30px}.announcement b{display:block;color:#ffdf69}.announcement small{font-size:11px}.announcement button{margin-left:auto;border:2px solid #ffe18a;border-radius:24px;padding:9px 12px;background:linear-gradient(#ffe99b,#e8a927);font-weight:900;color:#15264c;white-space:nowrap}
+.shortcuts{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px}.shortcut{border:2px solid #f8d77c;border-radius:15px;background:linear-gradient(150deg,#1a5596,#071b48);color:#fff1bf;padding:9px 3px;text-align:center;font-size:10px;font-weight:850;box-shadow:0 4px 9px #0007}.shortcut span{display:block;font-size:25px;margin-bottom:4px}
+nav{position:fixed;z-index:9;bottom:0;left:50%;transform:translateX(-50%);width:min(620px,100%);display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(100deg,#07183feF,#123e7fF2);border:2px solid #f2cc6d;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -5px 18px #0008}
+nav button{border:0;background:transparent;color:#fff0c0;font-size:10px;font-weight:800;padding:5px 1px}nav span{display:block;font-size:21px;margin-bottom:3px}nav button.active{background:linear-gradient(#ffdf76,#c88b20);color:#14284c;border-radius:12px;box-shadow:0 0 12px #ffd45b}
+#modal{display:none;position:fixed;z-index:20;inset:0;background:#0009;place-items:center;padding:22px}#modal .panel{max-width:340px;width:100%;background:#0a204d;border:2px solid #ffdc75;border-radius:20px;padding:20px;text-align:center;box-shadow:0 15px 40px #000a}#modal h2{color:#ffdf78;margin:0 0 8px}#modal p{font-size:13px;line-height:1.5}#modal button{border:0;border-radius:22px;padding:11px 20px;background:linear-gradient(#ffe99b,#e6a52c);font-weight:900;color:#17284a}
+@media(min-width:520px){.kingdom{height:560px}.castle{transform:translateX(-50%) scale(1.18);transform-origin:bottom center}}
+</style></head><body><main class="page">
+<header><div class="logo">🐝</div><div class="brand"><strong>FAMILY<br>COLONY</strong><small>👑 BEE KINGDOM · TOGETHER STRONGER</small></div><div class="topicons"><button data-modal="Notifikasi" aria-label="Notifikasi">🔔</button><button data-modal="Pengaturan" aria-label="Pengaturan">⚙️</button><button data-modal="Logout" aria-label="Logout">⏻</button></div></header>
+<section class="profile"><div class="avatar">👑</div><div class="welcome">Welcome Back,<b>Anggota Koloni 👑</b>Bersama kita membangun koloni yang lebih hebat!</div><div class="count">👥 TOTAL ANGGOTA<strong>728</strong></div></section>
+<section class="kingdom" aria-label="Ilustrasi Bee Kingdom"><div class="cloud"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="falls"></div><div class="ground"></div><div class="path"></div><div class="castle"><div class="body"></div><div class="roof"></div><div class="door"></div><div class="tower t1"></div><div class="tower t2"></div></div><div class="stat">📊 STATISTIK KOLONI<strong>728　👥　48　⭐ 98%</strong><small>Anggota　Aktif　Aktivitas</small></div><button class="building bchat" data-modal="Community Chat House"><span>💬</span>COMMUNITY<br>CHAT HOUSE</button><button class="building barcade" data-modal="Arcade Mini Game"><span>🎮</span>ARCADE<br>MINI GAME</button><button class="building bmusic" data-modal="Music House"><span>🎵</span>MUSIC<br>HOUSE</button><button class="building bcolony" data-world><span>👑</span>COLONY<br>HALL</button><div class="bee">🐝</div></section>
+<section class="section announcement"><div class="meg">📣</div><div><b>Pengumuman Terbaru</b><small>Selamat datang di Family Colony, mari tumbuh bersama!</small></div><button data-modal="Pengumuman">Lihat Detail ›</button></section>
+<section class="shortcuts"><button class="shortcut" data-world><span>🏡</span>Masuk<br>Koloni</button><button class="shortcut" data-modal="Mini Game Center"><span>🏆</span>Mini Game<br>Center</button><button class="shortcut" data-modal="Store"><span>🛒</span>Store</button><button class="shortcut" data-modal="Event Spesial"><span>🎁</span>Event<br>Spesial</button><button class="shortcut" data-modal="Member Area"><span>🌟</span>Member<br>Area</button></section>
+<nav><button class="active" data-modal="Beranda"><span>🏠</span>Beranda</button><button data-modal="Komunitas"><span>👥</span>Komunitas</button><button data-modal="Prestasi"><span>🏆</span>Prestasi</button><button data-modal="Ranking"><span>👑</span>Ranking</button><button data-modal="Reward"><span>🎁</span>Reward</button><button data-modal="Lainnya"><span>▦</span>Lainnya</button></nav>
+</main><div id="modal"><div class="panel"><h2 id="mtitle"></h2><p id="mbody"></p><button id="mclose">Kembali</button></div></div>
+<script>
+const modal=document.querySelector('#modal'),title=document.querySelector('#mtitle'),body=document.querySelector('#mbody');
+document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{title.textContent=b.dataset.modal;body.textContent='Bagian '+b.dataset.modal+' sudah disiapkan pada rancangan Beranda Bee Kingdom. Integrasi dengan fitur anggota FAMILY COLONY yang sebenarnya menjadi tahap berikutnya.';modal.style.display='grid'}));
+document.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>location.href='world.html'));
+document.querySelector('#mclose').onclick=()=>modal.style.display='none';modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
+</script></body></html>
