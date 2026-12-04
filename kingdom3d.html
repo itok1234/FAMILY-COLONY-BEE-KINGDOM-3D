@@ -20,7 +20,7 @@ function add(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0){let o=new THREE.Mesh(g,m);o.posit
 function box(p,x,y,z,a,b,c,m){return add(p,new THREE.BoxGeometry(a,b,c),m,x,y,z)}
 function cyl(p,x,y,z,rt,rb,h,m,n=24){return add(p,new THREE.CylinderGeometry(rt,rb,h,n),m,x,y,z)}
 function cone(p,x,y,z,r,h,m,n=16,ry=0){return add(p,new THREE.ConeGeometry(r,h,n),m,x,y,z,0,ry)}
-function ball(p,x,y,z,a,b,c,m){let o=add(p,new THREE.SphereGeometry(1,16,12),m,x,y,z);o.scale.set(a,b,c);return o}
+function torus(p,x,y,z,r,t,m){return add(p,new THREE.TorusGeometry(r,t,12,64),m,x,y,z,-Math.PI/2,0,0)}\nfunction ball(p,x,y,z,a,b,c,m){let o=add(p,new THREE.SphereGeometry(1,16,12),m,x,y,z);o.scale.set(a,b,c);return o}
 function tree(x,z,s=1){let g=new THREE.Group();g.position.set(x,0,z);scene.add(g);cyl(g,0,s,0,.3*s,.42*s,2*s,M.shadow,10);for(let j=0;j<3;j++)cone(g,0,(2.1+j*.85)*s,0,(1.65-j*.23)*s,2.6*s,j===1?M.leaf2:M.leaf,9);return g}
 function tower(p,x,z,h=8,r=1.1,roof=M.blue){cyl(p,x,h/2,z,r*.8,r,h,M.wall);cyl(p,x,h*.84,z,r*1.08,r*1.08,.25,M.gold);cyl(p,x,h*.92,z,r,r,.18,M.cream);cone(p,x,h+ h*.35,z,r*1.55,h*.72,roof,20);cyl(p,x,h+h*.72,z,.11,.11,.65,M.gold,10);ball(p,x,h+h*.72+.36,z,.16,.16,.16,M.gold);box(p,x,h*.48,z+r*.83,.22,1.35,.12,M.blue)}
 function archedWindow(p,x,y,z,s=1){box(p,x,y,z,.72*s,1.25*s,.16,M.blue);add(p,new THREE.TorusGeometry(.36*s,.09*s,8,24,Math.PI),M.gold,x,y+.58*s,z,0,0,Math.PI)}
