@@ -82,7 +82,78 @@ for(let i=0;i<42;i++){const a=i*2.399,r=7+(i%5)*1.7,x=Math.cos(a)*r,z=4+Math.sin
 for(const [x,z] of [[-7,5],[7,5],[-12,9],[12,9],[-5,13],[5,13]]){cylinder(x,1,z,.08,.1,2,gold,8);sphere(x,2.1,z,.32,goldLight)}
 // royal bees in 3D
 function bee(x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);scene.add(g);sphere(0,0,0,.48,gold,g);for(const xx of [-.18,.18])box(xx,0,.35,.13,.82,.1,dark,g);for(const xx of [-.35,.35]){const wing=mesh(new THREE.SphereGeometry(.3,16,12),wallLight,xx,.48,-.05,g);wing.scale.set(.75,1.45,.15)}sphere(-.16,.12,.4,.07,dark,g);sphere(.16,.12,.4,.07,dark,g);return g}
+
 const bee1=bee(-3,3,7,.85),bee2=bee(8,6,-1,.55);
+// PREMIUM 3D DETAIL PASS — carved stone, royal trim, windows, roofs and garden props
+const trimMat=mat(0xd99b35,.32,.48),ivory=mat(0xfff0c5),shadowMat=mat(0x17345b),windowMat=mat(0x65cbe8,.22,.22),pink=mat(0xff91b5),leaf=mat(0x2b7042),leafLight=mat(0x79b94d);
+function addBox(parent,x,y,z,w,h,d,m,rx=0,ry=0,rz=0){const o=box(x,y,z,w,h,d,m,parent);o.rotation.set(rx,ry,rz);return o}
+function addSphere(parent,x,y,z,rx,ry,rz,m){const o=sphere(x,y,z,1,m,parent);o.scale.set(rx,ry,rz);return o}
+function archWindow(parent,x,y,z,s=1){addBox(parent,x,y,z,.72*s,1.15*s,.12,shadowMat);addBox(parent,x,y+.03*s,z+.075,.42*s,.78*s,.05,windowMat);const cap=mesh(new THREE.SphereGeometry(.36*s,20,12,0,Math.PI*2,0,Math.PI/2),goldLight,x,y+.58*s,z+.07,parent);cap.scale.z=.25;addBox(parent,x,y-.5*s,z+.08,.82*s,.12*s,.18,gold)}
+function column(parent,x,y,z,h=3,r=.16){cylinder(x,y,z,r,r*1.22,h,ivory,16,parent);cylinder(x,y+h/2+.07,z,r*1.65,r*1.65,.14,trimMat,16,parent);cylinder(x,y-h/2-.04,z,r*1.45,r*1.45,.16,trimMat,16,parent)}
+function finial(parent,x,y,z,s=.5){cylinder(x,y+.18*s,z,.07*s,.1*s,.36*s,trimMat,12,parent);sphere(x,y+.42*s,z,.16*s,goldLight,parent);cone(x,y+.68*s,z,.12*s,.42*s,trimMat,8,parent)}
+// Main palace: layered cornices, carved facade panels, arched windows and royal crest
+for(const z of [3.55,2.45,1.15])addBox(palaceObj,0,z,-.02,10.35,.12,.18,trimMat);
+for(const x of [-4.45,-3.1,-1.75,1.75,3.1,4.45]){
+  addBox(palaceObj,x,3.25,3.47,.12,4.25,.16,trimMat);
+  addBox(palaceObj,x,5.35,3.49,.34,.16,.2,goldLight);
+}
+for(const x of [-3.1,-1.65,1.65,3.1])archWindow(palaceObj,x,3.15,3.55,.72);
+for(const x of [-2.2,2.2]){column(palaceObj,x,2.65,3.78,4.8,.14);finial(palaceObj,x,5.15,3.78,.55)}
+// Golden balcony and crest above the entrance
+addBox(palaceObj,0,4.85,3.72,3.9,.18,.52,trimMat);
+for(let x=-1.65;x<=1.66;x+=.33)cylinder(x,5.12,3.9,.035,.035,.55,goldLight,8,palaceObj);
+const crest=mesh(new THREE.TorusGeometry(.62,.09,10,40),goldLight,0,6.1,3.48,palaceObj);crest.scale.y=.72;
+finial(palaceObj,0,6.45,3.48,.75);
+// More elaborate tower bands, slit windows, and roof collars
+for(const [x,z,s] of [[-5.4,-2,.83],[5.4,-2,.83],[-5.4,2,.68],[5.4,2,.68]]){
+ const y=2.0*s;
+ for(const yy of [1.1,2.9,4.05])cylinder(x,yy*s,z,1.01*s,1.01*s,.12*s,trimMat,24);
+ archWindow(scene,x,2.55*s,z+.91*s,.48*s);
+ cylinder(x,5.95*s,z,.16*s,.2*s,.2*s,trimMat,16);
+}
+// House upgrades: timber framing, decorative gables, lit windows, chimneys and signage plaques
+for(const h of [chat,arcade,music]){
+ const sx=h.position.x,sz=h.position.z;
+ addBox(h,0,2.15,1.72,3.7,.13,.18,trimMat);
+ for(const x of [-1.78,1.78])addBox(h,x,1.28,1.72,.14,2.35,.18,trimMat);
+ for(const x of [-1.15,1.15])archWindow(h,x,1.55,1.82,.48);
+ addBox(h,0,.18,1.74,1.5,.16,.2,trimMat);
+ for(const x of [-1.35,1.35])column(h,x,1.25,1.9,2.35,.09);
+ const chimney=box(1.25,3.05,-.6,.42,1.15,.48,wall,h);addBox(h,1.25,3.65,-.6,.58,.12,.58,trimMat);
+ addBox(h,0,3.55,1.88,1.7,.5,.14,dark);
+ addBox(h,0,3.55,1.98,1.42,.28,.06,gold);
+}
+// Castle-side garden walls, balustrades and ornamental gate pillars
+for(const side of [-1,1]){
+ for(let i=0;i<6;i++){
+  const x=side*(7.2+i*.58),z=5.5+i*.8;
+  cylinder(x,.42,z,.17,.2,.84,ivory,12);
+  sphere(x,.92,z,.2,goldLight);
+ }
+ const wallSeg=box(side*10,.45,8.3,5,.75,.35,stone);wallSeg.rotation.y=side*.18;
+ for(let i=0;i<5;i++)sphere(side*(8+i*.8),.75,8.3,.12,goldLight);
+}
+// Curved flower beds with varied plants and luminous royal lanterns
+for(let i=0;i<64;i++){
+ const a=i*2.399,r=8.2+(i%4)*1.15,x=Math.cos(a)*r,z=5+Math.sin(a)*r*.72;
+ if(Math.abs(x)<5.2&&z<4)continue;
+ const m=[pink,goldLight,windowMat,ivory][i%4];
+ cylinder(x,.18,z,.055,.07,.34,leaf,7);
+ sphere(x,.42,z,.17,m);
+ for(let k=0;k<3;k++){const q=k*2.1;sphere(x+Math.cos(q)*.16,.3,z+Math.sin(q)*.16,.12,leafLight)}
+}
+for(const [x,z] of [[-8,1],[8,1],[-11,7],[11,7],[-6,12],[6,12],[-14,0],[14,0]]){
+ cylinder(x,1.1,z,.11,.15,2.2,trimMat,12);
+ sphere(x,2.35,z,.42,goldLight);
+ const glow=sphere(x,2.35,z,.25,ivory);glow.material=new THREE.MeshBasicMaterial({color:0xffe9a6});
+}
+// Richer island edge: layered rock facets and gold shoreline accents
+for(let i=0;i<36;i++){
+ const a=i*Math.PI*2/36,x=Math.cos(a)*19.1,z=1+Math.sin(a)*15.4;
+ const rock=mesh(new THREE.DodecahedronGeometry(.72+(i%3)*.18,0),mat(i%2?0x496b63:0x355b55),x,-1.15,z);rock.scale.set(1.4,.72,1.1);
+ const glint=sphere(x,-.32,z,.08,goldLight);
+}
+
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();const pickables=[...chat.children,...arcade.children,...music.children,...palaceObj.children];const groups=[{key:'chat',title:'COMMUNITY CHAT HOUSE',desc:'Pusat Group Chat, Room Chat, dan Chat Pribadi.' ,obj:chat},{key:'arcade',title:'ARCADE MINI GAME',desc:'Pusat permainan dan aktivitas anggota.',obj:arcade},{key:'music',title:'MUSIC HOUSE',desc:'Pusat Music Hall dan pengalaman audio koloni.',obj:music},{key:'hall',title:'COLONY HALL',desc:'Pusat kerajaan, profil, pengumuman, dan informasi anggota.',obj:palaceObj}];
 const toast=document.querySelector('#toast');let toastTimer;
 function show(key){const b=groups.find(x=>x.key===key);if(!b)return;document.querySelector('#toastTitle').textContent=b.title;document.querySelector('#toastText').textContent=b.desc;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
