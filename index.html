@@ -225,6 +225,6 @@ const modal=document.querySelector('#modal'),title=document.querySelector('#mtit
 
 
 document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{title.textContent=b.dataset.modal;body.textContent='Bagian '+b.dataset.modal+' sudah disiapkan pada rancangan Beranda Bee Kingdom. Integrasi dengan fitur anggota FAMILY COLONY yang sebenarnya menjadi tahap berikutnya.';modal.style.display='grid'}));
-document.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>location.href='kingdom3d.html?v=12'));
+document.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>location.href='kingdom3d.html?v=14'));
 document.querySelector('#mclose').onclick=()=>modal.style.display='none';modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
 </script></body></html>
