@@ -48,11 +48,16 @@ nav button{border:0;background:transparent;color:#fff0c0;font-size:10px;font-wei
 .stat{z-index:5}
 .building{z-index:6;backdrop-filter:blur(8px);background:linear-gradient(145deg,rgba(26,83,145,.96),rgba(5,22,58,.96));}
 @media(max-width:420px){.kingdom{height:610px}.building{width:96px;padding:7px 3px}.bchat,.barcade{bottom:18%}.bmusic,.bcolony{bottom:3%}}
+#world-controls{position:absolute;inset:0;z-index:30;pointer-events:none}
+#world-joy{position:absolute;left:18px;bottom:22px;width:112px;height:112px;border-radius:50%;border:2px solid #ffe19a;background:rgba(5,25,53,.58);display:grid;place-items:center;pointer-events:auto;touch-action:none;box-shadow:0 4px 16px #06152b88}
+#world-joy-knob{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#fff0ad,#dba63d);border:2px solid #fff5ca;box-shadow:0 3px 8px #07162c99;pointer-events:none}
+#world-camera{position:absolute;right:15px;bottom:27px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#world-camera button{width:43px;height:43px;border-radius:50%;border:2px solid #ffe19a;background:linear-gradient(145deg,#174d89,#071b45);color:#fff1c1;font-size:24px;font-weight:800;touch-action:manipulation}
 </style></head><body><main class="page">
 <header><div class="logo">🐝</div><div class="brand"><strong>FAMILY<br>COLONY</strong><small>👑 BEE KINGDOM · TOGETHER STRONGER</small></div><div class="topicons"><button data-modal="Notifikasi" aria-label="Notifikasi">🔔</button><button data-modal="Pengaturan" aria-label="Pengaturan">⚙️</button><button data-modal="Logout" aria-label="Logout">⏻</button></div></header>
 <section class="profile"><div class="avatar">👑</div><div class="welcome">Welcome Back,<b>Anggota Koloni 👑</b>Bersama kita membangun koloni yang lebih hebat!</div><div class="count">👥 TOTAL ANGGOTA<strong>728</strong></div></section>
 <section class="kingdom" aria-label="Bee Kingdom premium home">
-<iframe class="kingdom-3d" src="kingdom3d.html" title="Dunia 3D Bee Kingdom" loading="eager" allow="fullscreen"></iframe>
+<iframe class="kingdom-3d" src="kingdom3d.html?v=10" title="Dunia 3D Bee Kingdom" loading="eager" allow="fullscreen"></iframe><div id="world-controls" aria-label="Kontrol dunia 3D"><div id="world-joy"><div id="world-joy-knob"></div></div><div id="world-camera"><button data-cam="zoomIn">＋</button><button data-cam="zoomOut">－</button><button data-cam="reset">↺</button></div></div>
 <div class="stat">📊 STATISTIK KOLONI<strong>728　👥　48　⭐ 98%</strong><small>Anggota　Aktif　Aktivitas</small></div>
 <button class="building bchat" data-modal="Community Chat House"><span>💬</span>COMMUNITY<br>CHAT HOUSE</button><button class="building barcade" data-modal="Arcade Mini Game"><span>🎮</span>ARCADE<br>MINI GAME</button><button class="building bmusic" data-modal="Music House"><span>🎵</span>MUSIC<br>HOUSE</button><button class="building bcolony" data-world><span>👑</span>COLONY<br>HALL</button><div class="bee">🐝</div></section>
 <section class="section announcement"><div class="meg">📣</div><div><b>Pengumuman Terbaru</b><small>Selamat datang di Family Colony, mari tumbuh bersama!</small></div><button data-modal="Pengumuman">Lihat Detail ›</button></section>
@@ -61,6 +66,15 @@ nav button{border:0;background:transparent;color:#fff0c0;font-size:10px;font-wei
 </main><div id="modal"><div class="panel"><h2 id="mtitle"></h2><p id="mbody"></p><button id="mclose">Kembali</button></div></div>
 <script>
 const modal=document.querySelector('#modal'),title=document.querySelector('#mtitle'),body=document.querySelector('#mbody');
+const worldFrame=document.querySelector('.kingdom-3d'),joyPad=document.querySelector('#world-joy'),joyKnob=document.querySelector('#world-joy-knob');
+let joyId=null,joyX=0,joyY=0;
+function sendWorld(action){worldFrame.contentWindow?.postMessage({type:'FC_JOY',x:joyX,y:joyY,action},'*')}
+function moveWorldJoy(e){if(e.pointerId!==joyId)return;e.preventDefault();const r=joyPad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=r.width*.34,len=Math.hypot(dx,dy)||1,x= len>max?dx/len*max:dx,y=len>max?dy/len*max:dy;joyX=x/max;joyY=y/max;joyKnob.style.transform='translate('+x+'px,'+y+'px)';sendWorld()}
+function stopWorldJoy(e){if(e.pointerId!==joyId)return;joyId=null;joyX=joyY=0;joyKnob.style.transform='translate(0,0)';sendWorld()}
+joyPad.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;joyPad.setPointerCapture(e.pointerId);moveWorldJoy(e)},{passive:false});
+joyPad.addEventListener('pointermove',moveWorldJoy,{passive:false});joyPad.addEventListener('pointerup',stopWorldJoy);joyPad.addEventListener('pointercancel',stopWorldJoy);joyPad.addEventListener('lostpointercapture',stopWorldJoy);
+document.querySelectorAll('#world-camera button').forEach(b=>b.addEventListener('click',()=>sendWorld(b.dataset.cam)));
+
 document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{title.textContent=b.dataset.modal;body.textContent='Bagian '+b.dataset.modal+' sudah disiapkan pada rancangan Beranda Bee Kingdom. Integrasi dengan fitur anggota FAMILY COLONY yang sebenarnya menjadi tahap berikutnya.';modal.style.display='grid'}));
 document.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>location.href='world.html'));
 document.querySelector('#mclose').onclick=()=>modal.style.display='none';modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
