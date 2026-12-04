@@ -11,17 +11,17 @@ header{display:flex;align-items:center;gap:10px;padding:13px 12px 10px;backgroun
 .profile{margin:12px 12px 0;padding:10px 12px;display:flex;align-items:center;gap:11px;border:1px solid #f7d77c;border-radius:18px;background:linear-gradient(110deg,#061b49ed,#15549aeb);box-shadow:0 5px 16px #0006}
 .avatar{width:57px;height:57px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7b0,#bd7d31);border:3px solid #ffda72;font-size:33px}.welcome{flex:1;font-size:12px;color:#e8f1ff}.welcome b{display:block;font-size:18px;color:#ffdc59}.count{border:2px solid #ffdc73;border-radius:13px;padding:7px 9px;text-align:center;background:linear-gradient(#ffec9e,#eaa82d);color:#16274b;font-weight:900;font-size:11px}.count strong{display:block;font-size:22px}
 .kingdom{position:relative;margin:10px 0 0;height:490px;overflow:hidden;background:linear-gradient(#5bb4e9 0%,#b5e9ff 38%,#4caa61 39%,#1d633f 100%)}
-.cloud{position:absolute;top:8%;left:-10%;width:120%;height:95px;background:radial-gradient(ellipse at 20% 60%,#fff 0 10%,transparent 11%),radial-gradient(ellipse at 35% 40%,#fff 0 13%,transparent 14%),radial-gradient(ellipse at 55% 65%,#fff 0 12%,transparent 13%),radial-gradient(ellipse at 76% 40%,#fff 0 14%,transparent 15%);opacity:.75}
-.mountain{position:absolute;bottom:42%;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:190px solid #577eaa;filter:drop-shadow(0 6px 0 #e9f5ff)}.m1{left:-35px}.m2{right:-45px;border-bottom-color:#6e9fc0;transform:scale(.8)}
-.falls{position:absolute;right:8%;top:32%;height:125px;width:24px;background:linear-gradient(90deg,#e9ffff,#54d4ed,#fff);filter:drop-shadow(0 0 8px #fff);border-radius:0 0 50% 50%}
-.ground{position:absolute;bottom:-18%;left:-12%;width:124%;height:64%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0,#76c957,#317f3d 65%,#164b37);border-top:7px solid #c3d68b}
-.path{position:absolute;bottom:-8%;left:36%;width:28%;height:47%;background:linear-gradient(90deg,#987044,#e4c18a,#987044);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
-.castle{position:absolute;z-index:2;bottom:30%;left:50%;transform:translateX(-50%);width:240px;height:210px;filter:drop-shadow(0 9px 7px #17213c88)}
+.kingdom-art{position:absolute;inset:0;width:100%;height:100%;display:block}.cloud{display:none;position:absolute;top:8%;left:-10%;width:120%;height:95px;background:radial-gradient(ellipse at 20% 60%,#fff 0 10%,transparent 11%),radial-gradient(ellipse at 35% 40%,#fff 0 13%,transparent 14%),radial-gradient(ellipse at 55% 65%,#fff 0 12%,transparent 13%),radial-gradient(ellipse at 76% 40%,#fff 0 14%,transparent 15%);opacity:.75}
+.mountain{display:none;position:absolute;bottom:42%;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:190px solid #577eaa;filter:drop-shadow(0 6px 0 #e9f5ff)}.m1{left:-35px}.m2{right:-45px;border-bottom-color:#6e9fc0;transform:scale(.8)}
+.falls{display:none;position:absolute;right:8%;top:32%;height:125px;width:24px;background:linear-gradient(90deg,#e9ffff,#54d4ed,#fff);filter:drop-shadow(0 0 8px #fff);border-radius:0 0 50% 50%}
+.ground{display:none;position:absolute;bottom:-18%;left:-12%;width:124%;height:64%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0,#76c957,#317f3d 65%,#164b37);border-top:7px solid #c3d68b}
+.path{display:none;position:absolute;bottom:-8%;left:36%;width:28%;height:47%;background:linear-gradient(90deg,#987044,#e4c18a,#987044);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.castle{display:none;position:absolute;z-index:2;bottom:30%;left:50%;transform:translateX(-50%);width:240px;height:210px;filter:drop-shadow(0 9px 7px #17213c88)}
 .castle .body{position:absolute;bottom:0;left:47px;width:146px;height:118px;background:linear-gradient(90deg,#fff0b6,#d8a94b,#fff0c4);border:4px solid #a56a26;border-radius:9px 9px 0 0}
 .castle .roof{position:absolute;bottom:112px;left:35px;width:170px;height:0;border-left:85px solid transparent;border-right:85px solid transparent;border-bottom:68px solid #103d83;filter:drop-shadow(0 4px 0 #e4b94d)}
 .castle .door{position:absolute;bottom:0;left:99px;width:43px;height:70px;background:linear-gradient(90deg,#663315,#a45d24);border:4px solid #ffd86d;border-radius:22px 22px 0 0}
 .tower{position:absolute;bottom:0;width:45px;height:145px;background:linear-gradient(90deg,#c68b36,#fff0bd,#c78b35);border:3px solid #a76a24;border-radius:9px 9px 0 0}.tower:before{content:"";position:absolute;top:-47px;left:-8px;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:50px solid #123d83;filter:drop-shadow(0 3px #f5ce66)}.t1{left:10px}.t2{right:10px}
-.bee{position:absolute;z-index:4;left:50%;bottom:18%;transform:translateX(-50%);font-size:55px;filter:drop-shadow(0 4px 4px #0008);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translate(-50%,-9px)}}
+.bee{display:none;position:absolute;z-index:4;left:50%;bottom:18%;transform:translateX(-50%);font-size:55px;filter:drop-shadow(0 4px 4px #0008);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translate(-50%,-9px)}}
 .building{position:absolute;z-index:3;width:112px;padding:8px 5px;text-align:center;border:2px solid #ffda72;border-radius:12px;background:linear-gradient(#164c91,#071b48);box-shadow:0 4px 10px #0008;color:#ffe9a2;font-size:11px;font-weight:900;text-shadow:0 1px #000}.building span{display:block;font-size:28px}.bchat{left:3%;bottom:28%}.barcade{right:3%;bottom:28%}.bmusic{left:3%;bottom:5%}.bcolony{right:3%;bottom:5%}
 .stat{position:absolute;right:10px;top:12px;z-index:5;background:var(--glass);border:2px solid var(--gold);border-radius:14px;padding:9px 12px;font-size:11px;text-align:center}.stat strong{display:block;color:#ffdf77;font-size:22px}
 .section{margin:10px 12px;padding:12px;border:1px solid #f5d47b;border-radius:17px;background:linear-gradient(110deg,#071a45ed,#164b88ed);box-shadow:0 4px 13px #0006}.announcement{display:flex;align-items:center;gap:10px}.announcement .meg{font-size:30px}.announcement b{display:block;color:#ffdf69}.announcement small{font-size:11px}.announcement button{margin-left:auto;border:2px solid #ffe18a;border-radius:24px;padding:9px 12px;background:linear-gradient(#ffe99b,#e8a927);font-weight:900;color:#15264c;white-space:nowrap}
@@ -33,7 +33,61 @@ nav button{border:0;background:transparent;color:#fff0c0;font-size:10px;font-wei
 </style></head><body><main class="page">
 <header><div class="logo">🐝</div><div class="brand"><strong>FAMILY<br>COLONY</strong><small>👑 BEE KINGDOM · TOGETHER STRONGER</small></div><div class="topicons"><button data-modal="Notifikasi" aria-label="Notifikasi">🔔</button><button data-modal="Pengaturan" aria-label="Pengaturan">⚙️</button><button data-modal="Logout" aria-label="Logout">⏻</button></div></header>
 <section class="profile"><div class="avatar">👑</div><div class="welcome">Welcome Back,<b>Anggota Koloni 👑</b>Bersama kita membangun koloni yang lebih hebat!</div><div class="count">👥 TOTAL ANGGOTA<strong>728</strong></div></section>
-<section class="kingdom" aria-label="Ilustrasi Bee Kingdom"><div class="cloud"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="falls"></div><div class="ground"></div><div class="path"></div><div class="castle"><div class="body"></div><div class="roof"></div><div class="door"></div><div class="tower t1"></div><div class="tower t2"></div></div><div class="stat">📊 STATISTIK KOLONI<strong>728　👥　48　⭐ 98%</strong><small>Anggota　Aktif　Aktivitas</small></div><button class="building bchat" data-modal="Community Chat House"><span>💬</span>COMMUNITY<br>CHAT HOUSE</button><button class="building barcade" data-modal="Arcade Mini Game"><span>🎮</span>ARCADE<br>MINI GAME</button><button class="building bmusic" data-modal="Music House"><span>🎵</span>MUSIC<br>HOUSE</button><button class="building bcolony" data-world><span>👑</span>COLONY<br>HALL</button><div class="bee">🐝</div></section>
+<section class="kingdom" aria-label="Bee Kingdom premium home">
+<svg class="kingdom-art" viewBox="0 0 900 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kerajaan kastil di pulau hijau dengan air terjun dan taman">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#53b8ed"/><stop offset=".65" stop-color="#d4f3ff"/><stop offset="1" stop-color="#f7e7bd"/></linearGradient>
+<linearGradient id="mount" x2="0" y2="1"><stop stop-color="#a9d6e7"/><stop offset="1" stop-color="#476f9c"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#9bd66c"/><stop offset="1" stop-color="#246b43"/></linearGradient>
+<linearGradient id="goldstone" x2="1"><stop stop-color="#9d642b"/><stop offset=".35" stop-color="#fff0bd"/><stop offset=".7" stop-color="#dca64b"/><stop offset="1" stop-color="#fff2c4"/></linearGradient>
+<linearGradient id="roof" x2="0" y2="1"><stop stop-color="#386aa4"/><stop offset="1" stop-color="#102d60"/></linearGradient>
+<linearGradient id="waterfall" x2="1"><stop stop-color="#b8f7ff"/><stop offset=".45" stop-color="#48c8ef"/><stop offset="1" stop-color="#e8ffff"/></linearGradient>
+<filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="720" fill="url(#sky)"/>
+<g fill="#fff" opacity=".78"><ellipse cx="130" cy="125" rx="110" ry="27"/><ellipse cx="192" cy="105" rx="65" ry="35"/><ellipse cx="735" cy="110" rx="120" ry="30"/><ellipse cx="680" cy="92" rx="62" ry="35"/></g>
+<path d="M0 360L125 180 235 335 365 150 520 350 650 190 810 355 900 245V520H0Z" fill="url(#mount)"/>
+<path d="M70 270l55-90 57 90-34-15-23 20-22-22zM300 240l65-90 70 100-47-20-22 20-27-25zM590 280l60-90 62 90-42-18-22 21-26-19z" fill="#effaff" opacity=".9"/>
+<path d="M0 390Q180 320 330 385T650 370T900 390V720H0Z" fill="#498e58"/>
+<path d="M0 430Q150 380 290 440T590 430T900 435V720H0Z" fill="url(#grass)"/>
+<path d="M720 265q40 70 35 170l-8 100h-44l-2-105q-7-90 19-165" fill="url(#waterfall)" filter="url(#glow)"/>
+<path d="M715 520q35-30 78 0t70 5" fill="none" stroke="#b5f6ff" stroke-width="12" opacity=".8"/>
+<ellipse cx="455" cy="610" rx="440" ry="100" fill="#1c5739" opacity=".35"/>
+<path d="M320 720Q420 590 425 470L510 470Q520 595 650 720Z" fill="#c5a477" stroke="#f5dbad" stroke-width="7"/>
+<path d="M345 720Q445 590 452 480" fill="none" stroke="#f4dcb4" stroke-width="5" opacity=".8"/>
+<g opacity=".22" fill="#102b42"><ellipse cx="455" cy="510" rx="230" ry="36"/></g>
+<!-- castle keep -->
+<g stroke="#98652f" stroke-width="5" stroke-linejoin="round">
+<rect x="320" y="330" width="260" height="190" rx="8" fill="url(#goldstone)"/>
+<rect x="375" y="270" width="150" height="250" rx="8" fill="url(#goldstone)"/>
+<path d="M350 335L450 245 550 335Z" fill="url(#roof)"/>
+<path d="M390 276L450 190 510 276Z" fill="url(#roof)"/>
+<rect x="425" y="420" width="55" height="100" rx="26" fill="#704322" stroke="#f7d16d" stroke-width="6"/>
+<path d="M435 440h35" stroke="#f5d37c" stroke-width="4"/>
+<!-- wings -->
+<rect x="260" y="385" width="90" height="135" fill="url(#goldstone)"/><rect x="550" y="385" width="90" height="135" fill="url(#goldstone)"/>
+<path d="M250 390l55-75 55 75zM540 390l55-75 55 75z" fill="url(#roof)"/>
+<!-- towers -->
+<g fill="url(#goldstone)"><rect x="270" y="270" width="55" height="250"/><rect x="575" y="270" width="55" height="250"/><rect x="365" y="220" width="45" height="300"/><rect x="490" y="220" width="45" height="300"/></g>
+<g fill="url(#roof)"><path d="M260 275l38-105 38 105zM565 275l38-105 38 105zM355 225l32-95 33 95zM480 225l32-95 33 95z"/></g>
+<g fill="#ffe6a0" stroke="#a56d30" stroke-width="3"><rect x="288" y="320" width="17" height="40" rx="8"/><rect x="593" y="320" width="17" height="40" rx="8"/><rect x="379" y="280" width="15" height="38" rx="8"/><rect x="503" y="280" width="15" height="38" rx="8"/></g>
+<path d="M420 250h60" stroke="#f7d16d" stroke-width="7"/>
+</g>
+<!-- gardens and cottages -->
+<g stroke="#84572d" stroke-width="3"><g><rect x="105" y="455" width="100" height="85" rx="7" fill="#f6dfad"/><path d="M90 460l65-65 65 65z" fill="#315889"/><rect x="145" y="490" width="25" height="50" rx="12" fill="#704322"/></g><g><rect x="700" y="470" width="105" height="82" rx="7" fill="#f6dfad"/><path d="M685 475l68-66 68 66z" fill="#315889"/><rect x="740" y="505" width="25" height="47" rx="12" fill="#704322"/></g></g>
+<g fill="#28633e"><circle cx="80" cy="430" r="44"/><circle cx="130" cy="410" r="48"/><circle cx="820" cy="420" r="50"/><circle cx="770" cy="405" r="42"/></g>
+<g fill="#68aa4e"><circle cx="80" cy="418" r="32"/><circle cx="130" cy="395" r="35"/><circle cx="820" cy="404" r="36"/><circle cx="770" cy="390" r="30"/></g>
+<g fill="#f7d77c"><circle cx="90" cy="570" r="8"/><circle cx="120" cy="590" r="7"/><circle cx="760" cy="580" r="8"/><circle cx="800" cy="565" r="7"/><circle cx="220" cy="620" r="6"/><circle cx="680" cy="635" r="6"/></g>
+<!-- foreground flowerbeds -->
+<path d="M0 650q140-80 260 0t260 0t260 0t220 0v70H0Z" fill="#245b3b"/>
+<g fill="#f7c9d6"><circle cx="55" cy="625" r="8"/><circle cx="85" cy="640" r="7"/><circle cx="170" cy="615" r="8"/><circle cx="735" cy="635" r="8"/><circle cx="830" cy="620" r="8"/></g>
+<!-- flying bees -->
+<g transform="translate(680 230)" filter="url(#shadow)" opacity=".25"><ellipse cx="0" cy="30" rx="28" ry="8"/></g>
+<g transform="translate(680 210)"><ellipse rx="23" ry="15" fill="#ffc84b" stroke="#583a1d" stroke-width="3"/><path d="M-6-13v26M7-13v26" stroke="#27364b" stroke-width="7"/><ellipse cx="-8" cy="-17" rx="10" ry="8" fill="#e9fbff" opacity=".8"/><ellipse cx="9" cy="-17" rx="10" ry="8" fill="#e9fbff" opacity=".8"/></g>
+</svg>
+<div class="stat">📊 STATISTIK KOLONI<strong>728　👥　48　⭐ 98%</strong><small>Anggota　Aktif　Aktivitas</small></div>
+<button class="building bchat" data-modal="Community Chat House"><span>💬</span>COMMUNITY<br>CHAT HOUSE</button><button class="building barcade" data-modal="Arcade Mini Game"><span>🎮</span>ARCADE<br>MINI GAME</button><button class="building bmusic" data-modal="Music House"><span>🎵</span>MUSIC<br>HOUSE</button><button class="building bcolony" data-world><span>👑</span>COLONY<br>HALL</button><div class="bee">🐝</div></section>
 <section class="section announcement"><div class="meg">📣</div><div><b>Pengumuman Terbaru</b><small>Selamat datang di Family Colony, mari tumbuh bersama!</small></div><button data-modal="Pengumuman">Lihat Detail ›</button></section>
 <section class="shortcuts"><button class="shortcut" data-world><span>🏡</span>Masuk<br>Koloni</button><button class="shortcut" data-modal="Mini Game Center"><span>🏆</span>Mini Game<br>Center</button><button class="shortcut" data-modal="Store"><span>🛒</span>Store</button><button class="shortcut" data-modal="Event Spesial"><span>🎁</span>Event<br>Spesial</button><button class="shortcut" data-modal="Member Area"><span>🌟</span>Member<br>Area</button></section>
 <nav><button class="active" data-modal="Beranda"><span>🏠</span>Beranda</button><button data-modal="Komunitas"><span>👥</span>Komunitas</button><button data-modal="Prestasi"><span>🏆</span>Prestasi</button><button data-modal="Ranking"><span>👑</span>Ranking</button><button data-modal="Reward"><span>🎁</span>Reward</button><button data-modal="Lainnya"><span>▦</span>Lainnya</button></nav>
