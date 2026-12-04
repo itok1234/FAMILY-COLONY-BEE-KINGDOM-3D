@@ -53,12 +53,55 @@ nav button{border:0;background:transparent;color:#fff0c0;font-size:10px;font-wei
 #world-joy-knob{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#fff0ad,#dba63d);border:2px solid #fff5ca;box-shadow:0 3px 8px #07162c99;pointer-events:none}
 #world-camera{position:absolute;right:15px;bottom:27px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
 #world-camera button{width:43px;height:43px;border-radius:50%;border:2px solid #ffe19a;background:linear-gradient(145deg,#174d89,#071b45);color:#fff1c1;font-size:24px;font-weight:800;touch-action:manipulation}
+
+/* SINGLE-SCREEN HOME: compact royal dashboard */
+html,body{height:100%;min-height:0;overflow:hidden}
+body{padding:0}
+.page{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:68px 82px minmax(0,1fr) 54px 72px;overflow:hidden;padding-bottom:0}
+header{height:68px;min-height:68px;padding:6px 11px;gap:8px}
+.logo{width:52px;height:52px;min-width:52px;border-radius:15px;font-size:34px}
+.brand strong{font-size:clamp(18px,4.8vw,25px)}
+.brand small{font-size:9px;letter-spacing:.04em}
+.topicons{gap:2px}.topicons button{font-size:20px;padding:4px}
+.profile{height:74px;min-height:74px;margin:4px 10px;padding:6px 9px;gap:8px;border-radius:15px}
+.avatar{width:52px;height:52px;min-width:52px;font-size:30px}
+.welcome{font-size:10px;line-height:1.2}.welcome b{font-size:16px;margin:2px 0}
+.count{padding:5px 7px;font-size:9px}.count strong{font-size:20px}
+.kingdom{height:auto;min-height:0;margin:0;flex:1;isolation:isolate}
+.kingdom-3d{height:100%}
+.stat{top:8px;right:8px;padding:5px 8px;font-size:9px;border-radius:11px}
+.stat strong{font-size:18px}.stat small{font-size:8px}
+.building{width:82px;padding:5px 3px;font-size:8px;border-radius:11px}
+.building span{font-size:21px}
+.bchat{left:7px;bottom:20%}.barcade{right:7px;bottom:20%}
+.bmusic{left:7px;bottom:4%}.bcolony{right:7px;bottom:4%}
+#world-joy{width:88px;height:88px;left:10px;bottom:10px}
+#world-joy-knob{width:39px;height:39px}
+#world-camera{right:10px;bottom:12px;gap:5px}
+#world-camera button{width:34px;height:34px;font-size:19px}
+.announcement{height:48px;min-height:48px;margin:3px 9px;padding:5px 8px;gap:7px;border-radius:12px}
+.announcement .meg{font-size:21px}
+.announcement b{font-size:11px}.announcement small{font-size:9px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.announcement button{padding:6px 9px;font-size:9px}
+.shortcuts{height:66px;min-height:66px;margin:3px 8px;gap:5px}
+.shortcut{min-height:0;padding:4px 2px;border-radius:11px;font-size:8px;line-height:1.05}
+.shortcut span{font-size:20px;margin-bottom:2px}
+nav{height:66px;min-height:66px;padding:5px 5px calc(5px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;gap:2px}
+nav button{font-size:8px;padding:3px 0}nav span{font-size:18px;margin-bottom:1px}
+#world-enter{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);min-width:154px;padding:10px 17px;border:2px solid #fff0a6;border-radius:28px;background:linear-gradient(145deg,#ffe994,#d99a24);color:#10234b;font-weight:950;font-size:13px;letter-spacing:.03em;box-shadow:0 5px 20px #07162caa,0 0 18px #ffdc75aa;text-shadow:0 1px #fff8}
+@media(max-height:690px){
+ .page{grid-template-rows:60px 72px minmax(0,1fr) 45px 61px}
+ header{height:60px;min-height:60px}.logo{width:46px;height:46px;min-width:46px;font-size:30px}
+ .profile{height:66px;min-height:66px}.avatar{width:46px;height:46px;min-width:46px}
+ .announcement{height:40px;min-height:40px}.shortcuts{height:56px;min-height:56px}
+ nav{height:58px;min-height:58px}
+}
 </style></head><body><main class="page">
 <header><div class="logo">🐝</div><div class="brand"><strong>FAMILY<br>COLONY</strong><small>👑 BEE KINGDOM · TOGETHER STRONGER</small></div><div class="topicons"><button data-modal="Notifikasi" aria-label="Notifikasi">🔔</button><button data-modal="Pengaturan" aria-label="Pengaturan">⚙️</button><button data-modal="Logout" aria-label="Logout">⏻</button></div></header>
 <section class="profile"><div class="avatar">👑</div><div class="welcome">Welcome Back,<b>Anggota Koloni 👑</b>Bersama kita membangun koloni yang lebih hebat!</div><div class="count">👥 TOTAL ANGGOTA<strong>728</strong></div></section>
 <section class="kingdom" aria-label="Bee Kingdom premium home">
-<iframe class="kingdom-3d" src="kingdom3d.html?v=10" title="Dunia 3D Bee Kingdom" loading="eager" allow="fullscreen"></iframe><div id="world-controls" aria-label="Kontrol dunia 3D"><div id="world-joy"><div id="world-joy-knob"></div></div><div id="world-camera"><button data-cam="zoomIn">＋</button><button data-cam="zoomOut">－</button><button data-cam="reset">↺</button></div></div>
-<div class="stat">📊 STATISTIK KOLONI<strong>728　👥　48　⭐ 98%</strong><small>Anggota　Aktif　Aktivitas</small></div>
+<iframe class="kingdom-3d" src="kingdom3d.html?v=11" title="Dunia 3D Bee Kingdom" loading="eager" allow="fullscreen"></iframe><div id="world-controls" aria-label="Kontrol dunia 3D"><div id="world-joy"><div id="world-joy-knob"></div></div><div id="world-camera"><button data-cam="zoomIn">＋</button><button data-cam="zoomOut">－</button><button data-cam="reset">↺</button></div></div>
+<button id="world-enter" data-world>✦ MASUK KOLONI ✦</button><div class="stat">📊 STATISTIK KOLONI<strong>728　👥　48　⭐ 98%</strong><small>Anggota　Aktif　Aktivitas</small></div>
 <button class="building bchat" data-modal="Community Chat House"><span>💬</span>COMMUNITY<br>CHAT HOUSE</button><button class="building barcade" data-modal="Arcade Mini Game"><span>🎮</span>ARCADE<br>MINI GAME</button><button class="building bmusic" data-modal="Music House"><span>🎵</span>MUSIC<br>HOUSE</button><button class="building bcolony" data-world><span>👑</span>COLONY<br>HALL</button><div class="bee">🐝</div></section>
 <section class="section announcement"><div class="meg">📣</div><div><b>Pengumuman Terbaru</b><small>Selamat datang di Family Colony, mari tumbuh bersama!</small></div><button data-modal="Pengumuman">Lihat Detail ›</button></section>
 <section class="shortcuts"><button class="shortcut" data-world><span>🏡</span>Masuk<br>Koloni</button><button class="shortcut" data-modal="Mini Game Center"><span>🏆</span>Mini Game<br>Center</button><button class="shortcut" data-modal="Store"><span>🛒</span>Store</button><button class="shortcut" data-modal="Event Spesial"><span>🎁</span>Event<br>Spesial</button><button class="shortcut" data-modal="Member Area"><span>🌟</span>Member<br>Area</button></section>
@@ -76,6 +119,6 @@ joyPad.addEventListener('pointermove',moveWorldJoy,{passive:false});joyPad.addEv
 document.querySelectorAll('#world-camera button').forEach(b=>b.addEventListener('click',()=>sendWorld(b.dataset.cam)));
 
 document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{title.textContent=b.dataset.modal;body.textContent='Bagian '+b.dataset.modal+' sudah disiapkan pada rancangan Beranda Bee Kingdom. Integrasi dengan fitur anggota FAMILY COLONY yang sebenarnya menjadi tahap berikutnya.';modal.style.display='grid'}));
-document.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>location.href='world.html'));
+document.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>location.href='kingdom3d.html?v=11'));
 document.querySelector('#mclose').onclick=()=>modal.style.display='none';modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
 </script></body></html>
