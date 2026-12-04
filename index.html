@@ -160,11 +160,52 @@ nav button{font-size:9px;padding:3px 0}nav span{font-size:19px;margin-bottom:1px
  .announcement{height:48px}.announcement small{max-width:145px}
  nav{height:62px}
 }
+
+.crest-banner{height:clamp(112px,19vh,158px);flex:0 0 auto;min-height:0;margin:0 -1px;border:1px solid #d8ae58;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#173e72 0%,#0a214b 58%,#06152f 100%);box-shadow:inset 0 0 22px #d59c3d22,0 3px 10px #0006}
+.crest-banner svg{height:100%;width:min(100%,390px);filter:drop-shadow(0 3px 5px #0009)}
+.home-features{gap:6px}.feature-heading{min-height:25px}.feature-grid{gap:6px}
+@media(max-height:720px){.crest-banner{height:96px}.home-features{gap:4px}.feature-grid{gap:4px}}
 </style></head><body><main class="page">
 <header><div class="logo">🐝</div><div class="brand"><strong>FAMILY<br>COLONY</strong><small>👑 BEE KINGDOM · TOGETHER STRONGER</small></div><div class="topicons"><button data-modal="Notifikasi" aria-label="Notifikasi">🔔</button><button data-modal="Pengaturan" aria-label="Pengaturan">⚙️</button><button data-modal="Logout" aria-label="Logout">⏻</button></div></header>
 <section class="profile"><div class="avatar">👑</div><div class="welcome">Welcome Back,<b>Anggota Koloni 👑</b>Bersama kita membangun koloni yang lebih hebat!</div><div class="count">👥 TOTAL ANGGOTA<strong>728</strong></div></section>
 <section class="home-features" aria-label="Fitur Beranda setelah login">
-<div class="feature-heading"><div><small>SELAMAT DATANG DI</small><strong>FAMILY COLONY</strong></div><span>🐝 BEE KINGDOM</span></div>
+<div class="crest-banner" aria-label="Koloni Unity Empire">
+<svg viewBox="0 0 520 300" role="img" aria-label="Lambang lebah bermahkota">
+<defs>
+ <linearGradient id="cg" x2="0" y2="1"><stop stop-color="#fff0b0"/><stop offset=".38" stop-color="#e7b64f"/><stop offset=".72" stop-color="#9b5a19"/><stop offset="1" stop-color="#f8d77b"/></linearGradient>
+ <linearGradient id="wing" x2=".2" y2="1"><stop stop-color="#fff8df"/><stop offset="1" stop-color="#b9a27c"/></linearGradient>
+ <radialGradient id="bee"><stop stop-color="#51402c"/><stop offset=".65" stop-color="#171b22"/><stop offset="1" stop-color="#050a13"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="260" cy="153" rx="200" ry="126" fill="#e6b64f" opacity=".12" filter="url(#glow)"/>
+<g fill="none" stroke="url(#cg)" stroke-width="5" stroke-linecap="round">
+ <path d="M82 230 C20 180 45 120 92 112 C42 76 75 35 132 62 C118 18 166 8 190 49 M438 230 C500 180 475 120 428 112 C478 76 445 35 388 62 C402 18 354 8 330 49"/>
+ <path d="M95 245 C48 260 58 286 108 276 C130 270 140 250 151 232 M425 245 C472 260 462 286 412 276 C390 270 380 250 369 232"/>
+ <path d="M125 90 Q90 60 116 39 M395 90 Q430 60 404 39 M142 207 Q95 185 105 153 M378 207 Q425 185 415 153"/>
+ <path d="M190 70 Q260 26 330 70 M185 230 Q260 276 335 230"/>
+</g>
+<g fill="url(#cg)" stroke="#5f3917" stroke-width="3">
+ <path d="M206 54 L218 24 L238 43 L260 8 L282 43 L302 24 L314 54 L300 68 L220 68Z"/>
+ <path d="M218 51 L238 43 L260 8 L282 43 L302 51 L290 61 L230 61Z" opacity=".8"/>
+ <circle cx="260" cy="13" r="6"/><circle cx="218" cy="25" r="5"/><circle cx="302" cy="25" r="5"/>
+</g>
+<g fill="url(#wing)" stroke="#8b7048" stroke-width="3">
+ <path d="M239 128 C185 55 91 52 66 104 C53 142 124 173 227 157Z"/>
+ <path d="M281 128 C335 55 429 52 454 104 C467 142 396 173 293 157Z"/>
+ <path d="M232 143 C174 126 128 111 78 106 M210 147 L118 159 M187 135 L146 91 M288 143 C346 126 392 111 442 106 M310 147 L402 159 M333 135 L374 91" fill="none" stroke="#9a835d" stroke-width="2"/>
+</g>
+<g stroke="#b98732" stroke-width="3" fill="none"><path d="M247 103 Q226 72 214 92 M273 103 Q294 72 306 92"/></g>
+<g fill="url(#bee)" stroke="#c49a4c" stroke-width="3">
+ <ellipse cx="260" cy="126" rx="29" ry="25"/>
+ <ellipse cx="260" cy="187" rx="37" ry="57"/>
+</g>
+<g fill="none" stroke="url(#cg)" stroke-width="13"><path d="M225 165 Q260 178 295 165 M224 190 Q260 203 296 190 M230 216 Q260 229 290 216"/></g>
+<g fill="none" stroke="#0a0d14" stroke-width="5"><path d="M242 110 Q221 85 227 73 M278 110 Q299 85 293 73"/></g>
+<g fill="#f6d66e"><circle cx="249" cy="124" r="3"/><circle cx="271" cy="124" r="3"/></g>
+<g fill="none" stroke="url(#cg)" stroke-width="4"><path d="M232 229 Q218 250 205 254 M288 229 Q302 250 315 254 M241 237 L224 263 M279 237 L296 263"/></g>
+<text x="260" y="276" text-anchor="middle" font-size="31" font-weight="900" letter-spacing="2" fill="url(#cg)" stroke="#321c0b" stroke-width="1.5">KOLONI</text>
+<text x="260" y="296" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="7" fill="#fff1ca">UNITY EMPIRE</text>
+</svg></div>\n<div class="feature-heading"><div><small>SELAMAT DATANG DI</small><strong>FAMILY COLONY</strong></div><span>🐝 BEE KINGDOM</span></div>
 <div class="feature-grid">
 <button class="feature-card chat" data-modal="Community Chat"><span class="feature-icon">💬</span><b>Community Chat</b><small>Obrolan keluarga koloni</small></button>
 <button class="feature-card games" data-modal="Mini Game Center"><span class="feature-icon">🎮</span><b>Mini Game Center</b><small>Main dan kumpulkan poin</small></button>
