@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FAMILY COLONY — BEE KINGDOM</title>
+<style>
+:root{--navy:#101d35;--gold:#e9c879;--cream:#fff4d7;--glass:rgba(12,25,46,.82)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#8bc9df;font-family:system-ui,Arial;color:var(--cream);touch-action:none}
+#scene{position:fixed;inset:0}canvas{display:block}
+.top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.brand,.hud,.menu{background:var(--glass);border:1px solid #d8bd7a66;backdrop-filter:blur(12px);border-radius:16px;box-shadow:0 8px 30px #07132644}
+.brand{padding:10px 14px;font-weight:800;letter-spacing:.08em;font-size:13px}.brand small{display:block;color:var(--gold);font-weight:500;letter-spacing:.16em;font-size:9px}
+.hud{padding:9px 12px;font-size:12px;display:flex;gap:12px}.hud b{color:var(--gold)}
+.menu{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:8px;max-width:calc(100vw - 22px)}
+.menu button,.action{border:1px solid #e8d49b55;background:#1a2c49;color:var(--cream);border-radius:12px;padding:10px 12px;font-weight:650;font-size:12px;white-space:nowrap}
+.menu button:active,.menu button.active{background:#b58b42;color:#17233a}
+.hint{position:fixed;top:75px;left:14px;background:var(--glass);padding:9px 12px;border-radius:12px;font-size:11px;color:#e8e2d2;max-width:210px}
+#joystick{position:fixed;left:20px;bottom:88px;width:112px;height:112px;border-radius:50%;background:#10213c66;border:1px solid #f2d68a88;display:none}
+#stick{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:#e9c879dd;box-shadow:0 2px 12px #0006}
+#dialog{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 34px));background:#101d35f2;border:1px solid #e9c87988;border-radius:20px;padding:20px;box-shadow:0 20px 70px #0009}
+#dialog h2{margin:0 0 8px;color:var(--gold);font-size:20px}#dialog p{font-size:13px;line-height:1.5;color:#e7e1d4}#dialog .action{margin-top:8px;background:#b58b42;color:#17233a}
+@media(pointer:coarse){#joystick{display:block}.hint{max-width:175px}}
+
+/* Embed mode: pure 3D kingdom viewport inside the home page */
+html,body{width:100%;height:100%;overflow:hidden}
+.top,.hint,.menu,#joystick,#dialog{display:none!important}
+#scene{position:absolute;inset:0}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="scene"></div>
+<div class="top"><div class="brand">🐝 FAMILY COLONY<small>BEE KINGDOM · WORLD PREVIEW</small></div><div class="hud"><span>👑 <b>ROYAL ISLAND</b></span><span>✦ 120</span></div></div>
+<div class="hint">Jelajahi pulau. Ketuk bangunan untuk melihat fungsinya. Gerak: WASD / joystick.</div>
+<div id="joystick"><div id="stick"></div></div>
+<div class="menu">
+<button class="active" data-cam="home">⌂ Beranda</button><button data-cam="hall">♛ Colony Hall</button><button data-cam="chat">☏ Komunitas</button><button data-cam="arcade">✦ Arcade</button><button data-cam="music">♫ Music Hall</button>
+</div>
+<div id="dialog"><h2 id="dtitle"></h2><p id="dbody"></p><button class="action" id="close">Kembali ke kerajaan</button></div>
+<script type="module">
+import * as THREE from 'three';
+const root=document.querySelector('#scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91cfe5);scene.fog=new THREE.Fog(0x91cfe5,38,95);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,180);camera.position.set(0,16,28);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd9f4ff,0x47633b,2));
+const sun=new THREE.DirectionalLight(0xffedc6,2.4);sun.position.set(-18,28,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const grass=mat(0x528c55),deep=mat(0x315b49),stone=mat(0x77808b),navy=mat(0x1b2d4b),gold=mat(0xe5bd62,.45,.25),wall=mat(0xe8dfc9),roof=mat(0x263d60),wood=mat(0x795238),water= new THREE.MeshStandardMaterial({color:0x55c7e5,roughness:.22,metalness:.12,transparent:true,opacity:.88});
+function box(parent,x,y,z,sx,sy,sz,material){let o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function cyl(parent,x,y,z,rt,rb,h,material,n=12){let o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+function tree(x,z,s=1){cyl(scene,x,.8*s,z,.22*s,.34*s,1.6*s,wood,7);for(let i=0;i<3;i++){let p=new THREE.Mesh(new THREE.ConeGeometry((1.15-i*.22)*s,1.8*s,7),i===1?deep:grass);p.position.set(x,(1.8+i*.62)*s,z);p.castShadow=true;scene.add(p)}}
+function tower(parent,x,z,h=5){cyl(parent,x,h/2,z,.78,.9,h,stone,12);cyl(parent,x,h+.25,z,.92,.92,.35,wall,12);let cap=new THREE.Mesh(new THREE.ConeGeometry(1.05,1.8,12),roof);cap.position.set(x,h+1.25,z);parent.add(cap);cyl(parent,x,h+2.18,z,.12,.12,.3,gold,8)}
+// island
+let island=new THREE.Mesh(new THREE.CylinderGeometry(19,17,2.8,48),grass);island.position.y=-1.4;island.receiveShadow=true;scene.add(island);
+let rim=new THREE.Mesh(new THREE.CylinderGeometry(17.2,18.4,1.4,48),stone);rim.position.y=-2.6;scene.add(rim);
+let lawn=new THREE.Mesh(new THREE.CircleGeometry(17.2,48),grass);lawn.rotation.x=-Math.PI/2;lawn.position.y=.02;scene.add(lawn);
+// royal path
+box(scene,0,.08,7,4.4,.12,20,mat(0xc6a879));box(scene,0,.1,-2,4.4,.14,7,mat(0xc6a879));
+// central plaza
+cyl(scene,0,.13,-5,5.2,5.2,.22,stone,40);cyl(scene,0,.28,-5,4.8,4.8,.12,mat(0xd7c59d),40);
+// castle group
+const castle=new THREE.Group();castle.position.set(0,.3,-10);scene.add(castle);
+box(castle,0,1.5,0,8,3.2,5,wall);box(castle,0,3.2,-.1,3.3,3.1,3.2,navy);
+let mainRoof=new THREE.Mesh(new THREE.ConeGeometry(2.6,3.2,4),roof);mainRoof.position.set(0,5.9,-.1);mainRoof.rotation.y=Math.PI/4;castle.add(mainRoof);
+for(let x of [-4,4])for(let z of [-2.3,2.3])tower(castle,x,z,4.8);
+box(castle,0,1.15,2.56,1.5,2.3,.18,wood);box(castle,0,2.35,2.68,1.7,.18,.2,gold);
+for(let x of [-2.4,2.4]){box(castle,x,2.2,2.59,.55,.8,.12,roof);box(castle,x,2.2,2.68,.12,.58,.04,gold)}
+// other functional buildings
+function house(x,z,nameColor,roofColor){let g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,0,1.15,0,4,2.3,3.4,wall);let r1=box(g,0,2.65,0,4.6,.22,4,mat(roofColor));r1.rotation.z=.48;let r2=box(g,0,2.65,0,4.6,.22,4,mat(roofColor));r2.rotation.z=-.48;box(g,0,.8,1.73,.9,1.6,.15,wood);box(g,0,1.8,1.84,.95,.12,.08,gold);box(g,-1.25,1.45,1.76,.65,.7,.1,mat(nameColor));box(g,1.25,1.45,1.76,.65,.7,.1,mat(nameColor));return g}
+const chat=house(-9,-3,0x75c9d4,0x254b66),arcade=house(9,-3,0x8f79c9,0x473b70),music=house(9,7,0xd7a1c1,0x344d70);
+function sign(x,z,label){let p=box(scene,x,2,z,2.5,.65,.12,navy);let t=cyl(scene,x,1,z,.08,.08,1.8,gold,8);return p}
+sign(-9,-.8);sign(9,-.8);sign(9,9);
+// waterfall stream at left edge
+let river=box(scene,-14,.12,-1,1.5,.12,18,water);river.rotation.y=-.22;
+let falls=box(scene,-14,1,-8,1.2,2.2,.18,water);
+for(let i=0;i<36;i++){let a=i/36*Math.PI*2;tree(Math.cos(a)*15,Math.sin(a)*14,.65+Math.random()*.45)}
+// flowers
+for(let i=0;i<45;i++){let x=(Math.random()-.5)*27,z=(Math.random()-.5)*27;if(Math.abs(x)<5&&z>0)continue;let f=new THREE.Mesh(new THREE.SphereGeometry(.13,7,6),mat([0xf4c5d8,0xffe7a4,0xffffff][i%3]));f.position.set(x,.18,z);scene.add(f)}
+// golden bees floating
+const bees=[];for(let i=0;i<7;i++){let b=new THREE.Group();let body=new THREE.Mesh(new THREE.SphereGeometry(.22,12,9),gold);b.add(body);let stripe=new THREE.Mesh(new THREE.TorusGeometry(.17,.045,6,12),navy);stripe.rotation.y=Math.PI/2;b.add(stripe);let wing=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),mat(0xe8f8ff,.2));wing.position.set(.12,.18,.05);b.add(wing);b.position.set((Math.random()-.5)*18,2+Math.random()*3,(Math.random()-.5)*18);scene.add(b);bees.push(b)}
+const targets={hall:{title:'Colony Hall',body:'Pusat kerajaan Bee Kingdom. Area utama untuk identitas dan aktivitas keluarga.' ,pos:new THREE.Vector3(0,8,-18)},chat:{title:'Community Chat House',body:'Tempat anggota berkumpul dan mengobrol. Integrasi chat anggota FAMILY COLONY dilakukan pada tahap berikutnya.',pos:new THREE.Vector3(-9,5,-7)},arcade:{title:'Mini Game Arcade',body:'Pusat permainan mini. Menu ini disiapkan sebagai pintu masuk Mini Game Center.',pos:new THREE.Vector3(9,5,-7)},music:{title:'Music Hall',body:'Rumah musik untuk mendengarkan karya dan aktivitas musik komunitas.',pos:new THREE.Vector3(9,5,5)}};
+let camTarget=new THREE.Vector3(0,0,0),camPos=new THREE.Vector3(0,16,28),move={x:0,z:0};
+function openPlace(key){let d=targets[key];if(!d)return;document.querySelector('#dtitle').textContent=d.title;document.querySelector('#dbody').textContent=d.body;document.querySelector('#dialog').style.display='block';camTarget.copy(d.pos);document.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('active',b.dataset.cam===key))}
+document.querySelector('#close').onclick=()=>{document.querySelector('#dialog').style.display='none';camTarget.set(0,0,0)};
+document.querySelectorAll('.menu button').forEach(b=>b.onclick=()=>{let k=b.dataset.cam;if(k==='home'){camTarget.set(0,0,0);document.querySelectorAll('.menu button').forEach(x=>x.classList.toggle('active',x===b))}else openPlace(k)});
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();renderer.domElement.addEventListener('pointerdown',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);let hits=ray.intersectObjects([castle,chat,arcade,music],true);if(hits.length){let o=hits[0].object;let p=o.getWorldPosition(new THREE.Vector3());let k=p.x< -4?'chat':p.x>4&&p.z<2?'arcade':p.x>4?'music':'hall';openPlace(k)}});
+addEventListener('keydown',e=>{if(e.key==='w'||e.key==='ArrowUp')move.z=-1;if(e.key==='s'||e.key==='ArrowDown')move.z=1;if(e.key==='a'||e.key==='ArrowLeft')move.x=-1;if(e.key==='d'||e.key==='ArrowRight')move.x=1});addEventListener('keyup',()=>move={x:0,z:0});
+const joy=document.querySelector('#joystick'),stick=document.querySelector('#stick');let active=false;joy.addEventListener('pointerdown',e=>{active=true;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(active)joyMove(e)});joy.addEventListener('pointerup',()=>{active=false;move={x:0,z:0};stick.style.transform='translate(0,0)'});function joyMove(e){let r=joy.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),len=Math.hypot(x,y),s=Math.min(1,42/(len||1));x*=s;y*=s;stick.style.transform='translate('+x+'px,'+y+'px)';move={x:x/42,z:y/42}}
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
+let time=0;function animate(){requestAnimationFrame(animate);time+=.012;bees.forEach((b,i)=>{b.position.y+=Math.sin(time*2+i)*.003;b.position.x+=Math.sin(time+i)*.002;b.rotation.z=Math.sin(time*3+i)*.08});if(move.x||move.z){camTarget.x+=move.x*.07;camTarget.z+=move.z*.07;camTarget.x=THREE.MathUtils.clamp(camTarget.x,-12,12);camTarget.z=THREE.MathUtils.clamp(camTarget.z,-13,12)}let desired=new THREE.Vector3(camTarget.x,camTarget.y+16,camTarget.z+28);camera.position.lerp(desired,.025);camera.lookAt(camTarget);renderer.render(scene,camera)}animate();
+</script>
+</body></html>
