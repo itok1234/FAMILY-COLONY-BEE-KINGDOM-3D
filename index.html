@@ -25,8 +25,11 @@ button:focus-visible{outline:3px solid #fff0a8;outline-offset:2px}
 .welcome{flex:1;min-width:0;font-size:clamp(10px,2.7vw,13px);line-height:1.22;color:#e8f1ff}
 .welcome b{display:block;font-size:clamp(15px,3.9vw,21px);color:#ffe078;margin:2px 0;text-shadow:0 2px 2px #482e0d}
 .welcome small{display:block;font-size:clamp(9px,2.3vw,11px);color:#d8e7ff}
-.total{flex:none;min-width:30%;padding:7px 8px;border:2px solid #ffdf82;border-radius:14px;text-align:center;color:#17284d;background:linear-gradient(145deg,#fff1a8,#efb93e 72%,#c98520);box-shadow:inset 0 2px 5px #fff8,0 4px 10px #0006;font-size:clamp(9px,2.3vw,12px);font-weight:1000}
+.total{flex:none;width:34%;min-width:122px;padding:7px 7px;border:2px solid #ffdf82;border-radius:14px;text-align:center;color:#17284d;background:linear-gradient(145deg,#fff1a8,#efb93e 72%,#c98520);box-shadow:inset 0 2px 5px #fff8,0 4px 10px #0006;font-size:clamp(8px,2.1vw,11px);font-weight:1000}
 .total strong{display:block;font-size:clamp(21px,5.5vw,30px);line-height:1.05}
+.total-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-top:1px solid #8b5b2280;margin-top:5px;padding-top:5px}
+.total-stats span{display:block;font-size:clamp(12px,3vw,16px);line-height:1.05;font-weight:1000;color:#18366b}
+.total-stats small{display:block;font-size:clamp(7px,1.7vw,9px);font-weight:800;color:#31476c;margin-top:2px}
 .world{position:absolute;z-index:1;left:0;right:0;top:clamp(148px,21dvh,190px);bottom:clamp(190px,27dvh,242px);overflow:hidden;min-height:260px;background:linear-gradient(180deg,#0d5ba0 0%,#4da0c7 32%,#5caa72 74%,#194d3b 100%)}
 .world:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 18%,#fff8 0,transparent 42%),linear-gradient(180deg,#092c62aa,transparent 38%,#071a35aa 100%);z-index:1;pointer-events:none}
 .world-art{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 8px 8px #071a2a55)}
@@ -58,7 +61,7 @@ button:focus-visible{outline:3px solid #fff0a8;outline-offset:2px}
 .dialog .dialog-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .dialog button{border:1px solid #ffebac;border-radius:999px;padding:9px 16px;background:linear-gradient(145deg,#fff0a4,#e9ad36);color:#14264a;font-weight:1000}
 .dialog button.secondary{background:#0b2b5c;color:#fff0c4}
-.explore-panel{position:absolute;z-index:10;inset:0;background:#061638;display:none}
+.explore-panel{position:absolute;z-index:10;inset:0;background:#061638;display:none}.explore-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#071b3c}
 .app.exploring .explore-panel{display:block}
 .explore-panel .explore-art{position:absolute;inset:0;width:100%;height:100%}
 .explore-top{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -84,7 +87,7 @@ button:focus-visible{outline:3px solid #fff0a8;outline-offset:2px}
 <section class="profile">
  <div class="avatar">👑</div>
  <div class="welcome">Welcome Back,<b id="memberName">Anggota Koloni 👑</b><small>Bersama kita membangun koloni yang lebih hebat!</small></div>
- <div class="total">👥 TOTAL ANGGOTA<strong id="memberTotal">728</strong></div>
+ <div class="total">👥 TOTAL ANGGOTA<strong id="memberTotal">728</strong><div class="total-stats"><span>48<small>Aktif</small></span><span>98%<small>Aktivitas</small></span><span>👑<small>Koloni</small></span></div></div>
 </section>
 <section class="world" aria-label="Pemandangan 2.5D kerajaan Family Colony">
  <div class="world-label">✦ UNITY EMPIRE · BEE KINGDOM ✦</div>
@@ -212,7 +215,7 @@ button:focus-visible{outline:3px solid #fff0a8;outline-offset:2px}
  <g class="bee-fly" transform="translate(820 310) scale(.5)"><ellipse cx="-15" cy="-10" rx="17" ry="10" fill="#fff" opacity=".85"/><ellipse cx="15" cy="-10" rx="17" ry="10" fill="#fff" opacity=".85"/><ellipse rx="22" ry="15" fill="#f5bd35" stroke="#472b17" stroke-width="4"/><path d="M-15 -13V13M0 -15V15M15 -13V13" stroke="#1c2534" stroke-width="7"/></g>
  <circle cx="260" cy="230" r="58" fill="url(#glow)"/><circle cx="750" cy="280" r="48" fill="url(#glow)"/>
  </svg>
- <div class="stat-card"><div class="stat-title">📊 STATISTIK KOLONI</div><div class="stat-row"><div><b>728</b><small>Anggota</small></div><div><b>48</b><small>Aktif</small></div><div><b>98%</b><small>Aktivitas</small></div></div></div>
+
  <div class="building-tag tag-chat">💬 COMMUNITY<br>CHAT HOUSE</div><div class="building-tag tag-hall">👑 COLONY HALL</div><div class="building-tag tag-arcade">🎮 ARCADE<br>MINI GAME</div><div class="building-tag tag-music">♫ MUSIC HOUSE</div>
  <button class="enter" id="enterColony">✦ MASUK KOLONI ✦</button>
 </section>
@@ -230,23 +233,7 @@ button:focus-visible{outline:3px solid #fff0a8;outline-offset:2px}
  <button class="active" data-open="Beranda"><span>🏠</span>Beranda</button><button data-open="Komunitas"><span>👥</span>Komunitas</button><button data-open="Prestasi"><span>🏆</span>Prestasi</button><button data-open="Ranking"><span>👑</span>Ranking</button><button data-open="Reward"><span>🎁</span>Reward</button><button data-open="Lainnya"><span>▦</span>Lainnya</button>
 </nav>
 <section class="explore-panel" id="explorePanel" aria-label="Peta Koloni 2.5D">
- <svg class="explore-art" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><linearGradient id="exsky" x2="0" y2="1"><stop stop-color="#073b82"/><stop offset=".55" stop-color="#54a9ca"/><stop offset="1" stop-color="#28623e"/></linearGradient><linearGradient id="exroad" x2="0" y2="1"><stop stop-color="#f9e0a6"/><stop offset="1" stop-color="#8b6844"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#fff1b1"/><stop offset=".42" stop-color="#e7b95f"/><stop offset="1" stop-color="#98602a"/></linearGradient><linearGradient id="roof" x2="0" y2="1"><stop stop-color="#2c70b2"/><stop offset=".45" stop-color="#123e7d"/><stop offset="1" stop-color="#071c49"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff6bd"/><stop offset=".35" stop-color="#f9d66c"/><stop offset=".7" stop-color="#bd7822"/><stop offset="1" stop-color="#fff0a2"/></linearGradient></defs>
-  <rect width="1000" height="1400" fill="url(#exsky)"/><path d="M0 500L160 230 300 430 480 170 670 440 850 250 1000 490V900H0Z" fill="#668e9b"/><path d="M0 640Q250 520 500 620T1000 600V1400H0Z" fill="#2e7547"/>
-  <path d="M0 880Q220 700 500 800T1000 820V1400H0Z" fill="#20573e"/>
-  <path d="M400 1400L450 820Q500 770 550 820L600 1400Z" fill="url(#exroad)" stroke="#ffedb6" stroke-width="8"/>
-  <g transform="translate(0 120) scale(1.25)">
-   <path d="M350 580V350Q500 260 650 350V580Z" fill="url(#stone)" stroke="#7c4a20" stroke-width="8"/><path d="M405 360Q405 250 500 205Q595 250 595 360Z" fill="url(#roof)" stroke="url(#gold)" stroke-width="10"/><path d="M285 350H359V595H285Z M641 350H715V595H641Z" fill="url(#stone)" stroke="#78491e" stroke-width="7"/><path d="M270 355L322 250 374 355Z M626 355L678 250 730 355Z" fill="url(#roof)" stroke="url(#gold)" stroke-width="8"/><path d="M420 580V430Q500 380 580 430V580Z" fill="#173d75" stroke="url(#gold)" stroke-width="9"/><path d="M463 580V490Q500 455 537 490V580Z" fill="#572b1b" stroke="#fff0ad" stroke-width="6"/>
-  </g>
-  <g fill="#19573a"><circle cx="90" cy="780" r="90"/><circle cx="910" cy="770" r="100"/><circle cx="170" cy="1120" r="120"/><circle cx="840" cy="1110" r="120"/></g>
-  <g fill="#55a950"><circle cx="80" cy="730" r="62"/><circle cx="900" cy="715" r="68"/><circle cx="170" cy="1050" r="80"/><circle cx="840" cy="1045" r="85"/></g>
-  <g fill="url(#gold)" stroke="#72471f" stroke-width="5"><path d="M105 780V670H175V780Z"/><path d="M65 680L140 600 215 680Z"/><path d="M825 780V670H895V780Z"/><path d="M785 680L860 600 935 680Z"/></g>
- </svg>
- <div class="explore-top"><strong>🐝 FAMILY COLONY · ISLAND MAP</strong><button id="exitColony">✕ Kembali</button></div>
- <div class="explore-hint">Pilih bangunan untuk membuka modul koloni</div>
- <div class="explore-hotspots">
-  <button data-open="Community Chat House"><span>💬</span>COMMUNITY CHAT HOUSE</button><button data-open="Arcade Mini Game"><span>🎮</span>ARCADE MINI GAME</button><button data-open="Music House"><span>♫</span>MUSIC HOUSE</button><button data-open="Colony Hall"><span>👑</span>COLONY HALL</button>
- </div>
+ <iframe class="explore-frame" src="world.html" title="Dunia 3D Family Colony" loading="eager"></iframe>
 </section>
 <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h2 id="dialogTitle">FAMILY COLONY</h2><p id="dialogText"></p><div class="dialog-actions"><button class="secondary" id="closeDialog">Kembali</button></div></div></div>
 </main>
