@@ -231,7 +231,7 @@ button:focus-visible{outline:3px solid #fff0a8;outline-offset:2px}
 </nav>
 <section class="explore-panel" id="explorePanel" aria-label="Peta Koloni 2.5D">
  <svg class="explore-art" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><linearGradient id="exsky" x2="0" y2="1"><stop stop-color="#073b82"/><stop offset=".55" stop-color="#54a9ca"/><stop offset="1" stop-color="#28623e"/></linearGradient><linearGradient id="exroad" x2="0" y2="1"><stop stop-color="#f9e0a6"/><stop offset="1" stop-color="#8b6844"/></linearGradient></defs>
+  <defs><linearGradient id="exsky" x2="0" y2="1"><stop stop-color="#073b82"/><stop offset=".55" stop-color="#54a9ca"/><stop offset="1" stop-color="#28623e"/></linearGradient><linearGradient id="exroad" x2="0" y2="1"><stop stop-color="#f9e0a6"/><stop offset="1" stop-color="#8b6844"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#fff1b1"/><stop offset=".42" stop-color="#e7b95f"/><stop offset="1" stop-color="#98602a"/></linearGradient><linearGradient id="roof" x2="0" y2="1"><stop stop-color="#2c70b2"/><stop offset=".45" stop-color="#123e7d"/><stop offset="1" stop-color="#071c49"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff6bd"/><stop offset=".35" stop-color="#f9d66c"/><stop offset=".7" stop-color="#bd7822"/><stop offset="1" stop-color="#fff0a2"/></linearGradient></defs>
   <rect width="1000" height="1400" fill="url(#exsky)"/><path d="M0 500L160 230 300 430 480 170 670 440 850 250 1000 490V900H0Z" fill="#668e9b"/><path d="M0 640Q250 520 500 620T1000 600V1400H0Z" fill="#2e7547"/>
   <path d="M0 880Q220 700 500 800T1000 820V1400H0Z" fill="#20573e"/>
   <path d="M400 1400L450 820Q500 770 550 820L600 1400Z" fill="url(#exroad)" stroke="#ffedb6" stroke-width="8"/>
@@ -276,9 +276,8 @@ button:focus-visible{outline:3px solid #fff0a8;outline-offset:2px}
  };
  function openDialog(name){dialogTitle.textContent=name;dialogText.textContent=messages[name]||"Modul ini sudah dipetakan untuk dihubungkan ke fitur FAMILY COLONY yang lama.";overlay.classList.add('open')}
  function closeDialog(){overlay.classList.remove('open')}
- document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDialog(b.dataset.open)));
+ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.open==='Masuk Koloni'){app.classList.add('exploring')}else{openDialog(b.dataset.open)}}));
  document.getElementById('enterColony').addEventListener('click',()=>app.classList.add('exploring'));
- document.querySelectorAll('[data-open="Masuk Koloni"]').forEach(b=>b.addEventListener('click',()=>app.classList.add('exploring')));
  document.getElementById('exitColony').addEventListener('click',()=>app.classList.remove('exploring'));
  document.getElementById('closeDialog').addEventListener('click',closeDialog);
  overlay.addEventListener('click',e=>{if(e.target===overlay)closeDialog()});
